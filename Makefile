@@ -12,7 +12,7 @@ $(OUTPUT): $(SOURCE)
 		-dynamiclib \
 		-fobjc-arc \
 		-O2 -Wall -Wextra \
-		-framework UIKit -framework Foundation \
+		-framework UIKit -framework Foundation -framework CoreGraphics \
 		-install_name @rpath/$(OUTPUT) \
 		-o $@ $< 2>build.log || { cat build.log; echo "::error::$$(grep -m 8 -E 'error:|Undefined|ld:|_OBJC|_objc|referenced from' build.log | tr '\n' ' ')"; exit 1; }
 
