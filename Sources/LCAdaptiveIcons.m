@@ -129,14 +129,19 @@ static void LCSyncFromCurrentTraits(void) {
         self.backgroundColor = UIColor.clearColor;
         if (@available(iOS 17.0, *)) {
             __weak typeof(self) weakSelf = self;
-            [self registerForTraitChanges:@[UITraitUserInterfaceStyle.class]
-                              withHandler:^(__kindof id<UITraitEnvironment> traitEnvironment,
-                                            UITraitCollection *previousTraitCollection) {
-                __strong typeof(weakSelf) strongSelf = weakSelf;
-                if (strongSelf) {
-                    LCSyncDarkModeIcon(strongSelf.traitCollection.userInterfaceStyle);
-                }
-            }];
+            Class styleTraitClass = NSClassFromString(@"UITraitUserInterfaceStyle");
+            if (styleTraitClass) {
+                [self registerForTraitChanges:@[styleTraitClass]
+                                  withHandler:^(id<UITraitEnvironment> traitEnvironment,
+                                                UITraitCollection *previousTraitCollection) {
+                    (void)traitEnvironment;
+                    (void)previousTraitCollection;
+                    __strong typeof(weakSelf) strongSelf = weakSelf;
+                    if (strongSelf) {
+                        LCSyncDarkModeIcon(strongSelf.traitCollection.userInterfaceStyle);
+                    }
+                }];
+            }
         }
     }
     return self;
@@ -188,7 +193,8 @@ static void LCAdaptiveIconsInit(void) {
     // UI exists, so wait for the app/scene lifecycle instead of touching
     // UIKit windows here.
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
-    void (^activate)(NSNotification *) = ^(__unused NSNotification *notification) {
+    void (^activate)(NSNotification *) = ^(NSNotification *notification) {
+        (void)notification;
         dispatch_async(dispatch_get_main_queue(), ^{
             LCAttachObservers();
         });
