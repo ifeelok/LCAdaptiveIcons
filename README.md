@@ -1,5 +1,7 @@
 # LCAdaptiveIcons
 
+简体中文 | [English](README.en.md)
+
 一个 LiveContainer UIAddOn：让 LC 里应用的图标**自动跟随系统深色/浅色模式**切换。
 
 ## 原理
