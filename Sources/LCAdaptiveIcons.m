@@ -12,6 +12,7 @@
 // add-ons (as long as they read the same `darkModeIcon` preference).
 
 #import <UIKit/UIKit.h>
+#import <objc/message.h>
 #import <objc/runtime.h>
 
 static NSString *const kLCDarkModeIconKey = @"darkModeIcon";
