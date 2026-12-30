@@ -29,6 +29,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" LCAdaptiveIcons.dylib \
-            --title "$GITHUB_REF_NAME" \
-            --generate-notes
+          gh release upload "$GITHUB_REF_NAME" LCAdaptiveIcons.dylib --clobber || gh release create "$GITHUB_REF_NAME" LCAdaptiveIcons.dylib --title "$GITHUB_REF_NAME" --generate-notes
