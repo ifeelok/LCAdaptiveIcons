@@ -1,4 +1,5 @@
 // LCAdaptiveIcons — a LiveContainer UIAddOn
+// Version: 0.1.0
 //
 // LiveContainer can already generate light/dark variants of guest app icons,
 // but which one is shown is controlled by a manual toggle: the
