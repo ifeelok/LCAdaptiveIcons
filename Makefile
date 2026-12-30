@@ -14,7 +14,7 @@ $(OUTPUT): $(SOURCE)
 		-O2 -Wall -Wextra \
 		-framework UIKit -framework Foundation \
 		-install_name @rpath/$(OUTPUT) \
-		-o $@ $< 2>build.log || { cat build.log; echo "::error::$$(grep -m 3 'error:' build.log | tr '\n' ' ')"; exit 1; }
+		-o $@ $< 2>build.log || { cat build.log; echo "::error::$$(grep -m 8 -E 'error:|Undefined|ld:|^  _' build.log | tr '\n' ' ')"; exit 1; }
 
 	# Ad-hoc sign so the dylib is well-formed. LiveContainer re-signs
 	# add-ons with your certificate when you install them anyway.
